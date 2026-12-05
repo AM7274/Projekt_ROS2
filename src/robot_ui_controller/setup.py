@@ -1,3 +1,6 @@
+import os
+
+from glob import glob
 from setuptools import find_packages, setup
 
 package_name = 'robot_ui_controller'
@@ -9,13 +12,18 @@ setup(
     data_files=[
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
-        ('share/' + package_name, ['package.xml']),
+
+        ('share/' + package_name,
+            ['package.xml']),
+
+        (os.path.join('share', package_name, 'launch'),
+            glob('launch/*.launch.py')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
     maintainer='root',
     maintainer_email='root@todo.todo',
-    description='TODO: Package description',
+    description='UR5 robot control interface',
     license='TODO: License declaration',
     extras_require={
         'test': [
@@ -24,7 +32,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
-		'ui_node = robot_ui_controller.ui_node:main',
+            'ui_node = robot_ui_controller.ui_node:main',
         ],
     },
 )
