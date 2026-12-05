@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+		'ui_node = robot_ui_controller.ui_node:main',
         ],
     },
 )
